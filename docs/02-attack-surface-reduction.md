@@ -25,6 +25,11 @@ Each enabled service was reviewed using the following criteria:
 |-------------|---------------|--------|-----------|
 |              | Enabled       |        |           |
 | cups.service | Not present | No action | Only libcups library is installed; no printing daemon or service is active |
+| apport.service | Enabled | Disabled | Crash reporting is not required for this WSL2 hardening lab; reduces background components |
+
+### note on apport.service disable verification
+- Verified `apport.service` is disabled using `systemctl is-enabled apport`
+
 
 ### Library vs Service Distinction
 
