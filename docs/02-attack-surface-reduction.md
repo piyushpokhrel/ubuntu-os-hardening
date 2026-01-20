@@ -1,0 +1,34 @@
+
+# 02 – Attack Surface Reduction
+
+## Objective
+Reduce the system’s attack surface by identifying and disabling
+unnecessary services enabled by default.
+
+## Baseline Observation
+The following command was used to enumerate enabled services:
+
+```bash
+systemctl list-unit-files --type=service --state=enabled
+
+## Service Evaluation & Actions
+
+Each enabled service was reviewed using the following criteria:
+- Is the service required for system operation?
+- Does it expose network interfaces?
+- Does it increase attack surface without clear benefit?
+- Is it required in a WSL2 context?
+
+### Service Review Table
+
+| Service Name | Default State | Action | Rationale |
+|-------------|---------------|--------|-----------|
+|              | Enabled       |        |           |
+| cups.service | Not present | No action | Only libcups library is installed; no printing daemon or service is active |
+
+### Library vs Service Distinction
+
+The presence of `libcups2` indicates that printing-related libraries
+are installed for application compatibility. However, no `cups.service`
+unit exists, and no printing daemon is running. Libraries alone do not
+introduce network exposure or active attack surface.
