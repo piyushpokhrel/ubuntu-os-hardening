@@ -43,3 +43,9 @@ introduce network exposure or active attack surface.
 ### Observation (WSL2)
 `wsl-pro.service` attempted to connect to a Windows-side agent and repeatedly retried when unavailable.
 This background retry behavior was considered unnecessary for this hardening lab and removed.
+### WSL2-Specific Observation
+
+The `wsl-pro.service` attempted repeated connections to a Windows-side
+Ubuntu Pro agent and entered a retry loop when unavailable. This behavior
+introduced unnecessary background activity and was removed as part of
+attack surface reduction.
