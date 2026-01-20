@@ -27,8 +27,8 @@ Each enabled service was reviewed using the following criteria:
 | cups.service | Not present | No action | Only libcups library is installed; no printing daemon or service is active |
 | apport.service | Enabled | Disabled | Crash reporting is not required for this WSL2 hardening lab; reduces background components |
 | wsl-pro.service | Enabled | Disabled | Background bridge to Ubuntu Pro agent on Windows; not required for lab and was retry-looping |
-| wsl-pro.service | Enabled | Disabled | Background bridge to Ubuntu Pro agent on Windows; not required for lab and was retry-looping |
 | ubuntu-advantage.service | Enabled | Disabled | Ubuntu Pro subscription management not required for standalone WSL2 hardening lab |
+| ua-reboot-cmds.service | Enabled | Disabled | Ubuntu Pro oneshot reboot helper; runs only when Pro is attached and marker files exist (not applicable in this WSL2 lab) |
 
 
 ### note on apport.service disable verification
@@ -54,3 +54,11 @@ attack surface reduction.
 
 Ubuntu Pro services are designed for enterprise subscription management
 and fleet-level security updates, which are outside the scope of this project.
+
+
+### Conditional / One-shot Pro Services
+
+`ua-reboot-cmds.service` is a `Type=oneshot` unit that only executes when
+Ubuntu Pro is attached and specific marker files exist. In this WSL2 lab,
+those trigger conditions are not met, and the service remains disabled to
+simplify the system profile and remove unused Pro-related functionality.
