@@ -28,6 +28,7 @@ Each enabled service was reviewed using the following criteria:
 | apport.service | Enabled | Disabled | Crash reporting is not required for this WSL2 hardening lab; reduces background components |
 | wsl-pro.service | Enabled | Disabled | Background bridge to Ubuntu Pro agent on Windows; not required for lab and was retry-looping |
 | wsl-pro.service | Enabled | Disabled | Background bridge to Ubuntu Pro agent on Windows; not required for lab and was retry-looping |
+| ubuntu-advantage.service | Enabled | Disabled | Ubuntu Pro subscription management not required for standalone WSL2 hardening lab |
 
 
 ### note on apport.service disable verification
@@ -49,3 +50,7 @@ The `wsl-pro.service` attempted repeated connections to a Windows-side
 Ubuntu Pro agent and entered a retry loop when unavailable. This behavior
 introduced unnecessary background activity and was removed as part of
 attack surface reduction.
+##ubuntu advantage
+
+Ubuntu Pro services are designed for enterprise subscription management
+and fleet-level security updates, which are outside the scope of this project.
