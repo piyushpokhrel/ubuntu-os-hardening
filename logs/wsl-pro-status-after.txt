@@ -1,0 +1,14 @@
+○ wsl-pro.service - Bridge to Ubuntu Pro agent on Windows
+     Loaded: loaded (/usr/lib/systemd/system/wsl-pro.service; disabled; preset: enabled)
+     Active: inactive (dead)
+
+Jan 20 15:31:26 piyush wsl-pro-service[173]: WARNING Daemon: could not connect to Windows Agent: could not get address: could not read agent port file "/mnt/c/Users/pokhr/.ubuntupro/.address": open /mnt/c/Users/pokhr/.ubuntupro/.address: no such file or directory
+Jan 20 15:31:26 piyush wsl-pro-service[173]: INFO Reconnecting to Windows host in 60 seconds
+Jan 20 15:31:26 piyush wsl-pro-service[173]: DEBUG Updated systemd status to "Not connected: waiting to retry"
+Jan 20 15:31:48 piyush systemd[1]: Stopping wsl-pro.service - Bridge to Ubuntu Pro agent on Windows...
+Jan 20 15:31:48 piyush wsl-pro-service[173]: INFO Stopping daemon requested.
+Jan 20 15:31:48 piyush wsl-pro-service[173]: INFO Waiting for active requests to close.
+Jan 20 15:31:48 piyush wsl-pro-service[173]: DEBUG All connections have now ended.
+Jan 20 15:31:48 piyush wsl-pro-service[173]: DEBUG Updated systemd status to "Stopped"
+Jan 20 15:31:48 piyush systemd[1]: wsl-pro.service: Deactivated successfully.
+Jan 20 15:31:48 piyush systemd[1]: Stopped wsl-pro.service - Bridge to Ubuntu Pro agent on Windows.

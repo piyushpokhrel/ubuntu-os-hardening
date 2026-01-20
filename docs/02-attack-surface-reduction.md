@@ -26,6 +26,9 @@ Each enabled service was reviewed using the following criteria:
 |              | Enabled       |        |           |
 | cups.service | Not present | No action | Only libcups library is installed; no printing daemon or service is active |
 | apport.service | Enabled | Disabled | Crash reporting is not required for this WSL2 hardening lab; reduces background components |
+| wsl-pro.service | Enabled | Disabled | Background bridge to Ubuntu Pro agent on Windows; not required for lab and was retry-looping |
+| wsl-pro.service | Enabled | Disabled | Background bridge to Ubuntu Pro agent on Windows; not required for lab and was retry-looping |
+
 
 ### note on apport.service disable verification
 - Verified `apport.service` is disabled using `systemctl is-enabled apport`
@@ -37,3 +40,6 @@ The presence of `libcups2` indicates that printing-related libraries
 are installed for application compatibility. However, no `cups.service`
 unit exists, and no printing daemon is running. Libraries alone do not
 introduce network exposure or active attack surface.
+### Observation (WSL2)
+`wsl-pro.service` attempted to connect to a Windows-side agent and repeatedly retried when unavailable.
+This background retry behavior was considered unnecessary for this hardening lab and removed.
